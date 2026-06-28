@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Hello Site</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --panel-border: rgba(255, 255, 255, 0.18);
+      --text: #f8f5ef;
+      --muted: #b8c2cc;
+      --accent: #42e8b4;
+      --accent-2: #ffca66;
+      --accent-3: #8bb8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 16% 22%, rgba(255, 202, 102, 0.2), transparent 28%),
+        radial-gradient(circle at 78% 24%, rgba(139, 184, 255, 0.24), transparent 28%),
+        radial-gradient(circle at 54% 84%, rgba(66, 232, 180, 0.2), transparent 32%),
+        linear-gradient(135deg, #101114 0%, #191d24 48%, #11161a 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .stage {
+      width: min(100%, 960px);
+      padding: clamp(24px, 5vw, 64px);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(24px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: clamp(42px, 7vw, 72px);
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .links a {
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .links a:hover,
+    .links a[aria-current="page"] {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+      gap: clamp(28px, 5vw, 56px);
+      align-items: start;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .spark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 24px var(--accent-2);
+    }
+
+    h1 {
+      max-width: 640px;
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 6.7rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    p {
+      max-width: 620px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.75;
+    }
+
+    .contact-card {
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .contact-card h2 {
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list a {
+      display: block;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .contact-list a span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .contact-list a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 34px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #101114;
+      background: var(--accent);
+      box-shadow: 0 12px 34px rgba(66, 232, 180, 0.24);
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #6df1c6;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        place-items: stretch;
+        padding: 0;
+      }
+
+      .stage {
+        width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .links {
+        justify-content: flex-start;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Contact page">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html">Hello Site</a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <section>
+        <div class="kicker"><span class="spark" aria-hidden="true"></span> Contact</div>
+        <h1>Let us make the next <span class="gradient-text">hello.</span></h1>
+        <p>
+          This page is ready for real contact details whenever you want them.
+          For now, it keeps the tiny site connected, friendly, and easy to explore.
+        </p>
+        <a class="button" href="index.html">Back Home</a>
+      </section>
+
+      <aside class="contact-card" aria-label="Contact options">
+        <h2>Reach out</h2>
+        <ul class="contact-list">
+          <li>
+            <a href="mailto:hello@example.com">Email<span>hello@example.com</span></a>
+          </li>
+          <li>
+            <a href="tel:+10000000000">Phone<span>+1 000 000 0000</span></a>
+          </li>
+          <li>
+            <a href="about.html">About<span>Learn more about the site</span></a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
